@@ -8,7 +8,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; color: #fffaf0; background: #174631; font: 1rem system-ui, sans-serif; }
   main {
-    min-height: 100vh;
+    min-height: 240px;
     display: grid;
     place-content: center;
     text-align: center;
@@ -34,6 +34,15 @@
   #timer[hidden] { display: none; }
   strong { display: block; font: bold 2rem/1 Georgia, serif; font-variant-numeric: tabular-nums; }
 </style>
+<script>
+  function sendHeight() {
+    const height = document.body.scrollHeight;
+    window.parent.postMessage({ type: 'resize', height }, '*');
+  }
+
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+</script>
 </head>
 <body>
 <main>
